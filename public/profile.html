@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Profile | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">My Dashboard</h1>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card">
+        <h3 class="font-bold mb-3">My Predictions</h3>
+        <ul id="myPredictions" class="space-y-2"></ul>
+        <a href="predictions.html" class="text-red hover:underline">Make New →</a>
+      </div>
+      <div class="card">
+        <h3 class="font-bold mb-3">My Player Comments</h3>
+        <ul id="myComments" class="space-y-2"></ul>
+        <a href="players.html" class="text-red hover:underline">Comment →</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    if (!currentUser) { window.location.href = 'login.html'; }
+
+    function loadDashboard() {
+      const preds = JSON.parse(localStorage.getItem('predictions') || '[]')
+        .filter(p => p.startsWith(currentUser.email.split('@')[0]));
+      document.getElementById('myPredictions').innerHTML = preds.map(p => `<li>${p}</li>`).join('');
+
+      const comments = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key.startsWith('comments_')) {
+          const list = JSON.parse(localStorage.getItem(key));
+          list.forEach(c => {
+            if (c.startsWith(currentUser.email.split('@')[0])) comments.push(c);
+          });
+        }
+      }
+      document.getElementById('myComments').innerHTML = comments.map(c => `<li>${c}</li>`).join('');
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>

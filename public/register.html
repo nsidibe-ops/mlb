@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | MLB </title>
+  <meta property="og:image" content="https://a.espncdn.com/i/teamlogos/mlb/500/mlb.png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-100 dark:bg-navy min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl w-full max-w-md">
+      <div class="text-center mb-8">
+        <img src="https://a.espncdn.com/i/teamlogos/mlb/500/mlb.png" alt="MLB" class="h-16 mx-auto mb-4">
+        <h1 class="text-3xl font-bold text-navy dark:text-white">Join MLB Fan Coach</h1>
+      </div>
+
+      <form id="registerForm" class="space-y-5">
+        <input type="text" placeholder="Full Name" required class="mlb-input"/>
+        <input type="email" id="regEmail" placeholder="Email" required class="mlb-input"/>
+        <input type="password" placeholder="Password" required class="mlb-input"/>
+        <button type="submit" class="bg-gray-700 text-white py-3 rounded-md font-bold hover:bg-gray-600">Create Account</button>
+      </form>
+
+      <div class="mt-8 p-4 bg-blue-50 dark:bg-blue-900 rounded-lg">
+        <h3 class="font-bold text-navy dark:text-white mb-2">Become a Fan Coach</h3>
+        <p class="text-sm mb-3">Post strategies, moderate chats, earn badges, and lead the community.</p>
+        <button onclick="sendCoachEmail()" class="w-full bg-red text-white py-2 rounded font-bold hover:bg-red-700">
+          Register as Fan Coach
+        </button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <a href="login.html" class="text-red hover:underline">Already have an account?</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script>
+    function sendCoachEmail() {
+      const email = document.getElementById("regEmail").value;
+      if (!email) return alert("Enter your email first.");
+      const subject = "Fan Coach Registration";
+      const body = `Name: ${document.querySelector('input[placeholder="Full Name"]').value}\nEmail: ${email}\n\nI'd like to become a Fan Coach.`;
+      window.location.href = `mailto:mlbplayeragency@yahoo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+    document.getElementById("registerForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = e.target[1].value;
+      localStorage.setItem("user", JSON.stringify({ email, role: "fan" }));
+      window.location.href = "index.html";
+    };
+  </script>
+</body>
+</html>

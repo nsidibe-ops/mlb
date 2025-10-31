@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Media | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Media</h1>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="relative group cursor-pointer" onclick="this.querySelector('video').classList.toggle('hidden')">
+        <video src="https://videos.mlb.com/highlights/sample.mp4" class="w-full rounded hidden"></video>
+        <div class="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center rounded">Play Video</div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

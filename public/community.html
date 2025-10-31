@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Community | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Community Hub</h1>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="text-xl font-bold mb-3">Live Game Chat</h3>
+        <div id="chatBox" class="h-64 bg-gray-800 p-3 rounded overflow-y-auto mb-2"></div>
+        <div class="flex gap-2">
+          <input id="chatInput" placeholder="Say something..." class="flex-1 p-2 bg-gray-700 rounded">
+          <button onclick="sendChat()" class="bg-red px-3 py-2 rounded">Send</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold mb-3">Leaderboard</h3>
+        <ol id="leaderboard" class="space-y-2">
+          <li>1. @Guru (320 pts)</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      if (!input.value.trim() || !currentUser) return;
+      const msg = `<p><strong>${currentUser.email.split('@')[0]}:</strong> ${input.value}</p>`;
+      document.getElementById('chatBox').innerHTML += msg;
+      input.value = '';
+    }
+  </script>
+</body>
+</html>

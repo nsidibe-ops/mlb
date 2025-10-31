@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Players | MLB </title>
+  <meta property="og:image" content="https://a.espncdn.com/i/teamlogos/mlb/500/mlb.png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Players</h1>
+    <input type="text" id="search" placeholder="Search player..." class="w-full p-3 mb-6 bg-gray-700 rounded">
+
+    <div id="playersGrid" class="grid md:grid-cols-3 gap-6"></div>
+
+    <!-- Player Modal -->
+    <div id="playerModal" class="fixed inset-0 bg-black bg-opacity-70 hidden z-50 flex items-center justify-center p-4">
+      <div class="bg-navy p-6 rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">
+        <div id="playerDetails"></div>
+        <div class="mt-4" id="commentSection">
+          <h3 class="font-bold mb-2">Your Comment</h3>
+          <textarea id="playerComment" class="w-full p-2 bg-gray-700 rounded h-24"></textarea>
+          <button onclick="submitPlayerComment()" class="mt-2 bg-red px-4 py-2 rounded">Post</button>
+          <div id="commentsList" class="mt-4 space-y-2"></div>
+        </div>
+        <button onclick="closeModal()" class="mt-4 text-gray-400">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    let selectedPlayerId = null;
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+
+    async function fetchPlayers() {
+      try {
+        const res = await fetch('/api/players');
+        const players = await res.json();
+        renderPlayers(players);
+      } catch (err) { console.error(err); }
+    }
+
+    function renderPlayers(players) {
+      const term = document.getElementById('search').value.toLowerCase();
+      const filtered = players.filter(p => p.Name.toLowerCase().includes(term));
+      document.getElementById('playersGrid').innerHTML = filtered.map(p => `
+        <div class="card cursor-pointer" onclick="openPlayer(${p.PlayerID})">
+          <img src="${p.PhotoUrl}" alt="${p.Name}" class="w-24 h-24 rounded-full mx-auto mb-2">
+          <h3 class="font-bold">${p.Name}</h3>
+          <p>${p.Position} – ${p.Team}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('search').addEventListener('input', () => fetchPlayers());
+    fetchPlayers();
+
+    function openPlayer(id) {
+      selectedPlayerId = id;
+      fetch(`/api/players`)
+        .then(r => r.json())
+        .then(players => {
+          const p = players.find(x => x.PlayerID === id);
+          document.getElementById('playerDetails').innerHTML = `
+            <h2 class="text-2xl font-bold">${p.Name}</h2>
+            <p>AVG: ${p.BattingAverage} | HR: ${p.HomeRuns} | RBI: ${p.RunsBattedIn}</p>
+          `;
+          document.getElementById('playerModal').classList.remove('hidden');
+          loadComments(id);
+        });
+    }
+
+    function closeModal() { document.getElementById('playerModal').classList.add('hidden'); }
+
+    function loadComments(id) {
+      const comments = JSON.parse(localStorage.getItem(`comments_${id}`) || '[]');
+      document.getElementById('commentsList').innerHTML = comments.map(c => `<p class="text-sm"><em>${c}</em></p>`).join('');
+    }
+
+    function submitPlayerComment() {
+      if (!currentUser) return alert("Login required");
+      const comment = document.getElementById('playerComment').value.trim();
+      if (!comment) return;
+      const comments = JSON.parse(localStorage.getItem(`comments_${selectedPlayerId}`) || '[]');
+      comments.push(`${currentUser.email.split('@')[0]}: ${comment}`);
+      localStorage.setItem(`comments_${selectedPlayerId}`, JSON.stringify(comments));
+      document.getElementById('playerComment').value = '';
+      loadComments(selectedPlayerId);
+    }
+  </script>
+</body>
+</html>

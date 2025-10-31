@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Teams | MLB</title>
+  <meta property="og:image" content="https://a.espncdn.com/i/teamlogos/mlb/500/mlb.png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">MLB Teams</h1>
+    <div id="teamsGrid" class="grid md:grid-cols-4 gap-6"></div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Teams loaded via main.js → /api/teams
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Admin Panel</h1>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="card">
+        <h3 class="font-bold mb-3">Pending Posts</h3>
+        <ul id="pendingPosts" class="space-y-2"></ul>
+      </div>
+      <div class="card">
+        <h3 class="font-bold mb-3">Analytics</h3>
+        <p>Visits: 12,345 | Top Fan: @Guru</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || user.role !== 'admin') window.location.href = 'index.html';
+
+    const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    document.getElementById('pendingPosts').innerHTML = posts.map(p => `<li>${p.title} – <button class="text-green-400">Approve</button></li>`).join('');
+  </script>
+</body>
+</html>

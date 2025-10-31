@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MLB</title>
+  <meta property="og:image" content="https://a.espncdn.com/i/teamlogos/mlb/500/mlb.png"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12 text-center">
+    <h1 class="text-5xl md:text-6xl font-bold text-red mb-4">MLB Fan Coach</h1>
+    <p class="text-xl mb-8">Where Fans Become Coaches</p>
+
+    <div class="flex justify-center gap-4 mb-12">
+      <a href="register.html" class="bg-red px-6 py-3 rounded-lg font-bold hover:bg-red-700">Register Now</a>
+      <a href="login.html" class="bg-white text-navy px-6 py-3 rounded-lg font-bold hover:bg-gray-200">Login</a>
+    </div>
+
+    <div class="bg-navy p-8 rounded-xl max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-4">Become a Fan Coach</h2>
+      <p class="mb-4">Post strategies, moderate chats, earn badges, and lead the community.</p>
+      <a href="register.html" class="inline-block bg-red px-6 py-3 rounded-lg font-bold hover:bg-red-700">
+        Register as Fan Coach
+      </a>
+    </div>
+
+    <div class="ticker bg-red text-white py-2 mt-12 overflow-hidden">
+      <div id="tickerContent">Loading live scores…</div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

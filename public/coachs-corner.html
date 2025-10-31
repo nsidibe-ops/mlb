@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Coach's Corner | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Coach’s Corner</h1>
+    <div id="postsGrid" class="grid md:grid-cols-2 gap-6"></div>
+
+    <form id="postForm" class="mt-12 card space-y-4">
+      <textarea placeholder="Share your strategy..." class="w-full p-3 bg-gray-700 rounded h-32"></textarea>
+      <button type="submit" class="bg-red px-4 py-2 rounded font-bold">Post Article</button>
+    </form>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    const posts = JSON.parse(localStorage.getItem("posts") || "[]");
+    document.getElementById('postsGrid').innerHTML = posts.map(p => `
+      <div class="card">
+        <h3 class="font-bold text-xl">${p.title}</h3>
+        <p>${p.preview}</p>
+      </div>
+    `).join('');
+
+    document.getElementById('postForm').onsubmit = e => {
+      e.preventDefault();
+      if (!currentUser) return alert("Login to post");
+      const title = prompt("Article Title:");
+      const preview = document.querySelector('textarea').value;
+      posts.push({ title, preview });
+      localStorage.setItem("posts", JSON.stringify(posts));
+      alert("Submitted for moderation!");
+    };
+  </script>
+</body>
+</html>

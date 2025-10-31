@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Predictions | MLB </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div id="header"></div>
+
+  <main class="flex-1 container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8">Today’s Predictions</h1>
+    <div id="gamesList" class="grid md:grid-cols-2 gap-6 mb-8"></div>
+
+    <div class="card">
+      <h3 class="font-bold mb-3">Your Prediction History</h3>
+      <ul id="history" class="space-y-2"></ul>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("user"));
+    async function loadGames() {
+      const res = await fetch('/api/scores');
+      const games = await res.json();
+      document.getElementById('gamesList').innerHTML = games.map(g => `
+        <div class="card">
+          <p class="font-bold">${g.AwayTeam} @ ${g.HomeTeam}</p>
+          <input placeholder="Predict score (5-3)" class="mt-2 w-full p-2 bg-gray-700 rounded">
+          <button class="mt-1 bg-red w-full py-2 rounded" onclick="savePrediction(this)">Submit</button>
+        </div>
+      `).join('');
+    }
+    loadGames();
+
+    function savePrediction(btn) {
+      if (!currentUser) return alert("Login required");
+      const input = btn.previousElementSibling.value;
+      const history = JSON.parse(localStorage.getItem('predictions') || '[]');
+      history.push(`${currentUser.email.split('@')[0]}: ${input}`);
+      localStorage.setItem('predictions', JSON.stringify(history));
+      loadHistory();
+    }
+
+    function loadHistory() {
+      const history = JSON.parse(localStorage.getItem('predictions') || '[]')
+        .filter(p => p.startsWith(currentUser?.email.split('@')[0]));
+      document.getElementById('history').innerHTML = history.map(h => `<li>${h}</li>`).join('');
+    }
+    loadHistory();
+  </script>
+</body>
+</html>
